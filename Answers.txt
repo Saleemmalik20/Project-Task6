@@ -1,0 +1,43 @@
+ 3. Write-up answering:
+      – Where exactly in your code does the grade get calculated?
+        Paste that function here.
+      – What SQL query gives you the class average in /summary?
+        Write it out.
+      – What happens in your API if someone sends a score of -10
+        or a score of 150 when max_score is 100? Show the response.
+
+
+
+-- grades are calculated in calculate_grade() python function
+      def calculate_grade(percentage):
+        if percentage >= 90:
+            return "A", "Excellent"
+        elif percentage >= 75:
+            return "B", "Good"
+        elif percentage >= 60:
+            return "C", "Average"
+        elif percentage >= 45:
+            return "D", "Below Average"
+        else:
+            return "F", "Fail"
+
+      Python function is called and percentage are generated through them.
+
+
+--  it fetches all marks student-by-student using this SQL query:
+
+    SELECT * FROM marks WHERE student_id = %s;
+    
+    Then the class average is calculated in Python using:
+    
+    class_average = (
+        sum(s['average'] for s in student_averages)
+        / total_students
+    )
+
+
+-- It will first validate before inserting into the database and throws an error(Invalid Score) 400.
+  because we have done validation for that
+
+    if score is None or score < 0 or score > max_score:
+        return jsonify({"error": "Invalid score"}), 400
